@@ -1,0 +1,244 @@
+/* region common*/
+:root {
+    /* Color Schema inside root element */
+    --tb-page-bg: #f6f8f9;
+
+    --tb-lighter: rgb(255, 255, 255);
+    --tb-light: #d0d6d9;
+    --tb-primary: #47adf1;
+    --tb-goals-bg: #9c72e4;
+    --tb-recruiting-bg: #64c0a9;
+    --tb-mobile-bg: #f29e33;
+    --tb-website-bg: #d863a0;
+    --tb-sales-bg: #b0c926;
+    --tb-checkmark-color: #70c6b2;
+    --tb-cancel-color: #ee675f;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--tb-page-bg);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+ul {
+    list-style: none;
+}
+
+/* #endregion */
+
+/* #region utilities */
+.container {
+    max-width: 780px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: transparent;
+}
+
+.btn-primary {
+    background-color: var(--tb-primary);
+    color: var(--tb-lighter);
+    border: 1px solid var(--tb-primary);
+}
+
+.btn-outline-light {
+    border: 1px solid var(--tb-light);
+    color: var(--tb-light);
+}
+
+.icon {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    text-align: center;
+    border-radius: 50%;
+}
+
+.ceckmark {
+    color: var(--tb-checkmark-color);
+    border: 1px solid var(--tb-checkmark-color);
+    font-weight: bold;
+}
+
+.cancel {
+    color: var(--tb-cancel-color);
+    border: 1px solid var(--tb-cancel-color);
+    font-weight: bold;
+}
+
+
+ul li {
+    margin-bottom: 1rem;
+}
+
+.badge {
+    display: inline;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    color: var(--tb-lighter);
+}
+
+/*Questo è chiamato CSS Nesting; è una forma avanzata dei selettori sopra 
+ul
+{
+    li
+    {
+        margin-top
+        : 1rem;
+    }
+}
+*/
+
+/* bg color */
+.bg-editorial {
+    background-color: var(--tb-primary);
+}
+
+.bg-mobile {
+    background-color: var(--tb-mobile-bg);
+}
+
+.bg-recruiting {
+    background-color: var(--tb-recruiting-bg);
+}
+
+.bg-goals {
+    background-color: var(--tb-goals-bg);
+
+}
+
+.bg-sales {
+    background-color: var(--tb-sales-bg);
+
+}
+
+.bg-website {
+    background-color: var(--tb-website-bg);
+}
+
+
+/* spacing */
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+/* #endregion */
+
+/* #region header */
+header {
+    background-color: var(--tb-lighter);
+    padding: 0.5rem 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 10px var(--tb-light);
+}
+
+header img {
+    vertical-align: middle;
+}
+
+header span {
+    vertical-align: middle;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* #endregion */
+
+/* region main */
+.card {
+    background-color: var(--tb-lighter);
+    border: 0 solid;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 10px var(--tb-light);
+}
+
+.card .card-header {
+    border-bottom: 1px solid var(--tb-page-bg);
+}
+
+.card .card-header,
+.card-body {
+    padding: 1rem 2rem;
+}
+
+/* region footer */
+footer {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    text-align: center;
+    background-color: var(--tb-lighter);
+    box-shadow: 0 0 10px var(--tb-light);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Regole di gestione dei possibili stati del tag "a" in liste e non, (si possono applicare le regole dei
+pseudo selettori). IMPORTANTE: se si vule dare questi stili bisogna seguire la regola che stabilisce di  
+esecuzione LVHA (link, visited, hover,active) altrimenti si creano errori di formattazione */
+
+/* Focus o più usato Link,imposta uno stile per un link quando ha il focus, ovvero quando è selezionato 
+per ricevere input tramite la tastiera, ad esempio dopo aver usato il tasto Tab per navigare.
+*/
+#a-ft:link {
+    background-color: blue;
+    color: var(--tb-lighter);
+    padding: 0.2rem 0.2rem;
+    border-radius: 0.4rem;
+}
+
+/* Definisce lo stile per i link che l'utente ha già visitato, solitamente visualizzati 
+con un colore diverso (ad esempio viola) per indicare che sono stati già aperti.
+*/
+#a-ft:visited {
+    background-color: var(--tb-goals-bg);
+    color: var(--tb-lighter);
+    border-radius: 1rem;
+}
+
+/* applica gli stili quando il puntatore del mouse dell'utente passa sopra il collegamento, 
+in genere utilizzato per creare effetti di rollover. Questo stato viene attivato dal movimento 
+del mouse e non è supportato sui dispositivi touch, dove un tocco viene interpretato come un clic.
+*/
+#a-ft:hover {
+    text-decoration: underline;
+    font-size: 1.2rem;
+    background-color: green;
+    color: var(--tb-lighter);
+    padding: 0.2rem 0.2rem;
+    border-radius: 0.4rem;
+}
+
+
+/* Applica uno stile a un link mentre è attivato dall'utente, tipicamente durante il click 
+del mouse, ovvero nell'intervallo tra la pressione e il rilascio del pulsante.
+*/
+#a-ft:active {
+    background-color: black;
+    color: var(--tb-lighter);
+    border-radius: 0.3rem;
+    padding: 0.3rem;
+}
+
+
+/* endregion footer */
